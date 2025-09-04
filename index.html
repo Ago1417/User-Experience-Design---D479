@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Taniti Island - Prototype (Simple)</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- Simple sticky header (shows persistent navigation) -->
+  <header class="header">
+    <div class="wrap">
+      <div class="logo">Taniti Island</div>
+      <!-- basic nav, links jump to sections on the same page -->
+      <nav class="nav">
+        <a href="#home">Home</a>
+        <a href="#about">About Taniti</a>
+        <a href="#things">Things to Do</a>
+        <a href="#lodging">Lodging</a>
+        <a href="#dining">Dining</a>
+        <a href="#transport">Transportation</a>
+        <a class="btn" href="#book">Book Now</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="home">
+    <!-- HERO (matches wireframe: image area + tagline + button) -->
+    <section class="hero">
+      <div class="wrap hero-grid">
+        <div class="hero-image"><!-- just a placeholder box --></div>
+        <div class="hero-text">
+          <h1>Discover Taniti</h1>
+          <p>Beaches, rainforest hikes, and a small active volcano.</p>
+          <a href="#book" class="btn primary">Plan Your Trip</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT THE ISLAND -->
+    <section id="about" class="section">
+      <div class="wrap">
+        <h2>About the Island</h2>
+        <p>
+          Taniti is a small Pacific island with sandy and rocky beaches,
+          a lush rainforest, and a mountainous interior with a small, active volcano.
+          Most attractions are near Merriton Landing on Yellow Leaf Bay.
+        </p>
+      </div>
+    </section>
+
+    <!-- THINGS TO DO (with simple category filters = feedback) -->
+    <section id="things" class="section">
+      <div class="wrap">
+        <h2>Things to Do</h2>
+
+        <!-- very simple filter buttons -->
+        <div class="filters">
+          <button class="chip active" data-filter="all">All</button>
+          <button class="chip" data-filter="adventure">Adventure</button>
+          <button class="chip" data-filter="culture">Culture</button>
+          <button class="chip" data-filter="relaxation">Relaxation</button>
+        </div>
+
+        <!-- simple 3-column grid on desktop, 1 column on mobile -->
+        <div class="grid3" id="activityGrid">
+          <div class="card activity" data-category="relaxation">
+            <div class="ph"></div>
+            <h3>White-Sand Beaches</h3>
+            <p>Swim and relax around Yellow Leaf Bay.</p>
+          </div>
+
+          <div class="card activity" data-category="adventure">
+            <div class="ph"></div>
+            <h3>Rainforest Zip-Lining</h3>
+            <p>Fly through the canopy with guides.</p>
+          </div>
+
+          <div class="card activity" data-category="adventure">
+            <div class="ph"></div>
+            <h3>Volcano Viewpoint</h3>
+            <p>Guided hikes and safe viewpoints.</p>
+          </div>
+
+          <div class="card activity" data-category="culture">
+            <div class="ph"></div>
+            <h3>History Museum</h3>
+            <p>Learn about Tanitian culture and history.</p>
+          </div>
+
+          <div class="card activity" data-category="culture">
+            <div class="ph"></div>
+            <h3>Art Galleries</h3>
+            <p>See local artists in Merriton Landing.</p>
+          </div>
+
+          <div class="card activity" data-category="relaxation">
+            <div class="ph"></div>
+            <h3>Pubs & Microbrewery</h3>
+            <p>Relax at night (no alcohol 12am–9am).</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- LODGING -->
+    <section id="lodging" class="section alt">
+      <div class="wrap">
+        <h2>Lodging</h2>
+        <div class="grid4">
+          <div class="card"><div class="ph"></div><h3>Hotels</h3><p>Budget to 4-star.</p></div>
+          <div class="card"><div class="ph"></div><h3>Bed & Breakfasts</h3><p>Family-owned.</p></div>
+          <div class="card"><div class="ph"></div><h3>Private Condos</h3><p>Good for longer stays.</p></div>
+          <div class="card"><div class="ph"></div><h3>Beach Houses</h3><p>Steps from the shore.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- DINING -->
+    <section id="dining" class="section">
+      <div class="wrap">
+        <h2>Dining</h2>
+        <div class="grid3">
+          <div class="card"><div class="ph"></div><h3>Local Cuisine</h3></div>
+          <div class="card"><div class="ph"></div><h3>American-Style</h3></div>
+          <div class="card"><div class="ph"></div><h3>Pan-Asian</h3></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TRANSPORTATION -->
+    <section id="transport" class="section alt">
+      <div class="wrap">
+        <h2>Transportation</h2>
+        <div class="grid3">
+          <div class="card"><div class="ph"></div><h3>Getting Here</h3><p>Small airport; weekly cruise ship.</p></div>
+          <div class="card"><div class="ph"></div><h3>Getting Around</h3><p>Bus (5am–11pm), taxi, rental cars, bikes.</p></div>
+          <div class="card"><div class="ph"></div><h3>Walkable City</h3><p>Taniti City & Merriton Landing.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BOOKING DEMO (opens a simple modal) -->
+    <section id="book" class="section">
+      <div class="wrap">
+        <h2>Book Your Trip</h2>
+        <p class="muted">This is a prototype. The form is just a demo.</p>
+        <form class="booking">
+          <label>Arrival <input type="date"></label>
+          <label>Departure <input type="date"></label>
+          <label>Guests <input type="number" min="1" value="2"></label>
+          <button type="button" id="openModal" class="btn primary">Check Availability</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- Very basic modal -->
+    <div id="modal" class="modal" hidden>
+      <div class="modal-box">
+        <h3>Availability (Demo)</h3>
+        <p>In the final product, booking results and links would show here.</p>
+        <button id="closeModal" class="btn">Close</button>
+      </div>
+      <div class="backdrop"></div>
+    </div>
+
+  </main>
+
+  <footer class="footer">
+    <div class="wrap">
+      <p>© Taniti Tourism Board</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

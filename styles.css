@@ -1,0 +1,188 @@
+/* Beginner-friendly CSS: no variables, simple classes, readable sizes */
+
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: Arial, Helvetica, sans-serif;
+  color: #222;
+  background: #fff;
+}
+
+/* a simple content wrapper so lines aren't super long */
+.wrap {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 0 16px;
+}
+
+/* sticky header to show persistent navigation */
+.header {
+  position: sticky;
+  top: 0;
+  background: #ffffff;
+  border-bottom: 1px solid #e5e7eb;
+  z-index: 10;
+}
+.logo {
+  font-weight: bold;
+}
+.header .wrap {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 64px;
+}
+.nav a {
+  text-decoration: none;
+  color: #222;
+  padding: 6px 8px;
+  border-radius: 4px;
+  margin-left: 4px;
+}
+.nav a:hover {
+  background: #f1f5f9;
+}
+
+/* general buttons */
+.btn {
+  border: 1px solid #d1d5db;
+  padding: 8px 12px;
+  border-radius: 6px;
+  background: #fff;
+  cursor: pointer;
+  text-decoration: none;
+  color: #222;
+}
+.primary {
+  background: #2563eb;
+  color: #fff;
+  border-color: #2563eb;
+}
+
+/* hero section matches the wireframe: image box + text */
+.hero {
+  background: #f3f4f6;
+  border-bottom: 1px solid #e5e7eb;
+  padding: 24px 0;
+}
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+  align-items: center;
+}
+.hero-image {
+  height: 220px;
+  border: 1px dashed #cbd5e1;
+  background: repeating-linear-gradient(45deg, #e5e7eb, #e5e7eb 10px, #ffffff 10px, #ffffff 20px);
+  border-radius: 10px;
+}
+
+/* normal sections */
+.section {
+  padding: 24px 0;
+  border-bottom: 1px solid #eef2f7;
+}
+.alt {
+  background: #fafafa;
+}
+.muted {
+  color: #6b7280;
+}
+
+/* simple card/grid styles (beginner layout) */
+.grid3 {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+}
+.grid4 {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+}
+.card {
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  padding: 12px;
+  background: #fff;
+}
+.ph {
+  height: 100px;
+  background: #e5e7eb;
+  border-radius: 6px;
+  margin-bottom: 8px;
+}
+
+/* filter chips */
+.filters {
+  display: flex;
+  gap: 8px;
+  margin: 8px 0 16px 0;
+}
+.chip {
+  border: 1px solid #d1d5db;
+  background: #fff;
+  border-radius: 999px;
+  padding: 6px 12px;
+  cursor: pointer;
+}
+.chip.active {
+  background: #2563eb;
+  color: #fff;
+  border-color: #2563eb;
+}
+
+/* booking form */
+.booking {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+  max-width: 720px;
+}
+.booking input {
+  width: 100%;
+  padding: 8px;
+  border: 1px solid #d1d5db;
+  border-radius: 6px;
+}
+
+/* very basic modal */
+.modal[hidden] { display: none; }
+.modal {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  place-items: center;
+}
+.backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(0,0,0,0.35);
+}
+.modal-box {
+  position: relative;
+  z-index: 1;
+  background: #fff;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  padding: 16px;
+  width: 90%;
+  max-width: 420px;
+}
+
+/* footer */
+.footer {
+  padding: 16px 0;
+  background: #f9fafb;
+  text-align: center;
+}
+
+/* mobile tweaks */
+@media (max-width: 800px) {
+  .hero-grid { grid-template-columns: 1fr; }
+  .grid3 { grid-template-columns: 1fr; }
+  .grid4 { grid-template-columns: 1fr; }
+  .booking { grid-template-columns: 1fr; }
+  .nav { display: none; } /* keep it simple; desktop shows full nav */
+}
